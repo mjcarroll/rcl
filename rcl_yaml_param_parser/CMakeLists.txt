@@ -60,6 +60,7 @@ if(BUILD_TESTING)
   find_package(ament_cmake_ros_core REQUIRED)
   find_package(ament_lint_auto REQUIRED)
   find_package(osrf_testing_tools_cpp REQUIRED)
+  find_package(ros_test_paths REQUIRED)
   ament_lint_auto_find_test_dependencies()
 
   find_package(performance_test_fixture REQUIRED)
@@ -93,7 +94,6 @@ if(BUILD_TESTING)
 
   ament_add_gtest(test_parse_yaml
     test/test_parse_yaml.cpp
-    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
   )
   if(TARGET test_parse_yaml)
     target_link_libraries(test_parse_yaml
@@ -108,7 +108,6 @@ if(BUILD_TESTING)
 
   ament_add_gtest(test_parse
     test/test_parse.cpp
-    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
   )
   ament_add_test_label(test_parse mimick)
   if(TARGET test_parse)
@@ -124,7 +123,6 @@ if(BUILD_TESTING)
 
   ament_add_gtest(test_parser
     test/test_parser.cpp
-    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
   )
   ament_add_test_label(test_parser mimick)
   if(TARGET test_parser)
@@ -141,7 +139,6 @@ if(BUILD_TESTING)
 
   ament_add_gtest(test_parser_multiple_nodes
     test/test_parser_multiple_nodes.cpp
-    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
     TIMEOUT 240  # Large timeout to wait for fault injection tests
   )
   ament_add_test_label(test_parser_multiple_nodes mimick)
@@ -158,7 +155,6 @@ if(BUILD_TESTING)
 
   ament_add_gtest(test_parser_multiple_params
     test/test_parser_multiple_params.cpp
-    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
   )
   ament_add_test_label(test_parser_multiple_params mimick)
   if(TARGET test_parser_multiple_params)
@@ -184,6 +180,13 @@ if(BUILD_TESTING)
       rcutils::rcutils
     )
   endif()
+
+  ros_test_paths_enable(
+    test_parse
+    test_parser
+    test_parser_multiple_nodes
+    test_parser_multiple_params
+    test_parse_yaml)
 
   add_performance_test(benchmark_parse_yaml test/benchmark/benchmark_parse_yaml.cpp
     WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")

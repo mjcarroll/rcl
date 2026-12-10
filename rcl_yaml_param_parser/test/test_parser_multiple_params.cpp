@@ -19,6 +19,7 @@
 #include "osrf_testing_tools_cpp/scope_exit.hpp"
 
 #include "rcl_yaml_param_parser/parser.h"
+#include "ros_test_paths/test_paths.hpp"
 
 #include "rcutils/allocator.h"
 #include "rcutils/error_handling.h"
@@ -31,7 +32,7 @@ static char cur_dir[1024];
 
 TEST(RclYamlParamParserMultipleParams, multiple_params) {
   rcutils_reset_error();
-  EXPECT_TRUE(rcutils_get_cwd(cur_dir, 1024)) << rcutils_get_error_string().str;
+  EXPECT_TRUE(ros_test_paths::copy_source_dir(cur_dir)) << rcutils_get_error_string().str;
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   char * test_path = rcutils_join_path(cur_dir, "test", allocator);
   ASSERT_TRUE(NULL != test_path) << rcutils_get_error_string().str;
@@ -67,7 +68,7 @@ TEST(RclYamlParamParserMultipleParams, multiple_params) {
 TEST(RclYamlParamParserMultipleParams, test_multiple_params_with_bad_allocator) {
   char cur_dir[1024];
   rcutils_reset_error();
-  EXPECT_TRUE(rcutils_get_cwd(cur_dir, 1024)) << rcutils_get_error_string().str;
+  EXPECT_TRUE(ros_test_paths::copy_source_dir(cur_dir)) << rcutils_get_error_string().str;
   rcutils_allocator_t allocator = rcutils_get_default_allocator();
   char * test_path = rcutils_join_path(cur_dir, "test", allocator);
   ASSERT_TRUE(NULL != test_path) << rcutils_get_error_string().str;
